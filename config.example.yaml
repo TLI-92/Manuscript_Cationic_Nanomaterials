@@ -1,0 +1,18 @@
+paths:
+  scrna_matrix: data/scRNAseq/filtered_feature_bc_matrix.h5
+  spatial_dir: data/spatial
+  metadata: data/metadata/sample_metadata.csv
+  output_dir: results
+
+params:
+  scrna_min_genes: 500
+  scrna_max_mito: 15
+  deg_log2fc: 0.25
+  deg_fdr: 0.05
+  spatial_cluster_resolution: <X>
+  cell2location_n_cells_per_location: <X>
+  cell2location_detection_alpha: <X>
+  nmf_rank: <X>
+  coloc_threshold: 0.1
+  n_perm: 1000
+  random_seed: 123
