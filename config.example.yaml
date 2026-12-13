@@ -1,18 +1,62 @@
-paths:
-  scrna_matrix: data/scRNAseq/filtered_feature_bc_matrix.h5
-  spatial_dir: data/spatial
-  metadata: data/metadata/sample_metadata.csv
-  output_dir: results
+# ==============================================================================
+# Configuration File for Cationic Nanocarrier scRNA-seq and Spatial Analysis
+# ==============================================================================
+# Instructions for Reviewers/Users:
+# 1. Copy this file and rename it to `config.yaml` (e.g., `cp config.example.yaml config.yaml`).
+# 2. Modify the `paths` section to point to your local directories or downloaded GEO data.
+# 3. Adjust parameters in the `scrna_params` and `spatial_params` sections if needed.
 
-params:
-  scrna_min_genes: 500
-  scrna_max_mito: 15
-  deg_log2fc: 0.25
-  deg_fdr: 0.05
-  spatial_cluster_resolution: <X>
-  cell2location_n_cells_per_location: <X>
-  cell2location_detection_alpha: <X>
-  nmf_rank: <X>
-  coloc_threshold: 0.1
-  n_perm: 1000
-  random_seed: 123
+# ------------------------------------------------------------------------------
+# Paths (Relative to the project root directory)
+# ------------------------------------------------------------------------------
+paths:
+  # Input data from GEO or local storage
+  scrna_input_dir: "data/scRNAseq/Input_10x"          # Folder containing 10x mtx/h5 folders
+  spatial_input_dir: "data/spatial/TL01"              # Folder containing Space Ranger outs/
+  
+  # Output directories for intermediate files and results
+  scrna_output_dir: "results/scRNAseq"
+  spatial_output_dir: "results/spatial/TL01"
+  
+  # Cross-platform file exchange (Python outputs DEGs, R reads them for GO/KEGG)
+  deg_csv_for_go: "results/scRNAseq/csv/_7_treatment_mkrs_Cancer_PTXNP-PTX_padj.csv"
+
+
+# ------------------------------------------------------------------------------
+# Single-cell RNA-seq Parameters (Python / Scanpy)
+# ------------------------------------------------------------------------------
+scrna_params:
+  qc:
+    min_genes: 500
+    max_genes: 9000
+    max_pct_mito: 20.0
+    min_counts: 1000
+  clustering:
+    n_top_genes: 2000
+    n_pcs: 10
+    n_neighbors: 20
+    louvain_resolution: 1.1
+    random_state: 42
+  deg:
+    test_method: "wilcoxon"
+    min_log2fc: 0.25
+    max_padj: 0.05
+    min_pct: 0.25
+
+
+# ------------------------------------------------------------------------------
+# Spatial Transcriptomics Parameters (R / Seurat)
+# ------------------------------------------------------------------------------
+spatial_params:
+  qc:
+    min_genes: 20
+    max_pct_mt: 20.0
+  clustering:
+    n_pcs: 30
+    resolution: 0.7
+    random_state: 42
+  sctransform:
+    return_only_var_genes: false
+  spatial_variable_genes:
+    selection_method: "markvariogram"
+    n_features: 1000
