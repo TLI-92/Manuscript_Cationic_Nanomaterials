@@ -18,7 +18,7 @@ Raw FASTQ and large matrices are not hosted on GitHub due to size. Processed dat
 # Repository structure
 README.md
 LICENSE
-config.example.yaml
+config.yaml
 environment/
 scripts/scRNAseq/
 scripts/spatial/
