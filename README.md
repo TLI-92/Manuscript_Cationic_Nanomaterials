@@ -10,27 +10,18 @@ Contact: Tianyu Li (lity@ipe.ac.cn) and Kam W. Leong (kam.leong@columbia.edu)
 - Cell Ranger v6.1.2; Space Ranger v2.0.1
 - Memory: >= 64 GB recommended for scRNA-seq and spatial integration
 
-# Data availability and inputs
+# Data availability
 Raw FASTQ and large matrices are not hosted on GitHub due to size. Processed data are available at GEO:
 - scRNA-seq: GSE333771
 - Spatial transcriptomics: GSE334261
 
-After download, place files as follows:
-- data/scRNAseq/filtered_feature_bc_matrix.h5
-- data/spatial/<sample>/outs/filtered_feature_bc_matrix.h5
-- data/spatial/<sample>/outs/spatial/
-- data/metadata/sample_metadata.csv
-
 # Repository structure
 README.md
 LICENSE
-config/config.example.yaml
+config.example.yaml
 environment/
-data/README_data.md
 scripts/scRNAseq/
 scripts/spatial/
-results/tables/
-docs/
 
 # Workflow overview: scRNA-seq
 Input: Cell Ranger filtered feature-barcode matrix (GSE333771).
